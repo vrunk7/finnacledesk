@@ -35,11 +35,21 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. We have a main.py acting as a server which sends the request via API and to gemini model and catches the response and formats for the frontend 
+
 2.
+
 3.
-4.
-5.
+
+4. Initally we have 3 retries with a exponential time growth and if the attempt still fails, we send a separate message to handler.py whereas handler.py converts it into a more user friendly message 
+
+5. The model doesnt touch the .env files since it contains the sensitive API Keys. 
+
 6.
-7.
+
+7. Module 1 questions and costing
+What is FinnacleDesk -> 1.5s taken and 86 tokens used 
+What is the weather in Mumbai ? -> 920ms taken and 75 tokens taken
+Say hello in three languages -> 540ms taken and 53 tokens taken
+
 8.
