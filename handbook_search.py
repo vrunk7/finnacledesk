@@ -67,7 +67,40 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    # Embed the question
+    question_vector = embed_question(question)
+    
+    # Open the Chroma collection
+    collection = open_collection()
+    
+    # Query for the TOP_K nearest passages
+    results = collection.query(
+        query_embeddings=[question_vector],
+        n_results=TOP_K
+    )
+    
+    # Extract results for the first (and only) query
+    ids = results["ids"][0]
+    distances = results["distances"][0]
+    metadatas = results["metadatas"][0]
+    
+    # Build passage dictionaries
+    passages = []
+    for i in range(len(ids)):
+        # Calculate score: 1 - distance, clamped to [0, 1]
+        score = max(0.0, min(1.0, 1.0 - distances[i]))
+        
+        # Build passage dict from metadata
+        passage = {
+            "rule_id": metadatas[i]["rule_id"],
+            "title": metadatas[i]["title"],
+            "text": metadatas[i]["text"],
+            "source": metadatas[i]["source"],
+            "score": score
+        }
+        passages.append(passage)
+    
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +109,21 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    # Find all rule IDs in the reply
+    matches = RULE_ID.findall(reply)
+    
+    # Deduplicate while preserving order (keep first occurrence)
+    seen = set()
+    deduplicated = []
+    for rule_id in matches:
+        if rule_id not in seen:
+            seen.add(rule_id)
+            deduplicated.append(rule_id)
+    
+    # Build set of rule IDs that the search actually found
+    found_ids = {p["rule_id"] for p in passages}
+    
+    # Filter to only IDs that were found in the search
+    result = [rule_id for rule_id in deduplicated if rule_id in found_ids]
+    
+    return result
