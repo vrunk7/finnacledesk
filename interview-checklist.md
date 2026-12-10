@@ -45,7 +45,7 @@ For each question, write two or three sentences in your own words, with one real
 
 5. The model doesnt touch the .env files since it contains the sensitive API Keys. 
 
-6. Cosine similarity and filters matching rules ids only using conditions
+6. Cosine similarity and the output filters and includes matching rule ids only using conditions
 
 7. Module 1 questions and costing
 What is FinnacleDesk -> 1.5s taken and 86 tokens used 
