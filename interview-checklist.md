@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1. We have a main.py acting as a server which sends the request via API and to gemini model and catches the response and formats for the frontend 
 
-2.
+2. Here nothing is hardcoded and RAG concept is used where questions are converted into vectors, these vectors are matched with the indexes already created for rules and using cosine similarity their closeness is matched and output is generated. Only valid rules are showed up and non existent rules are discarded using a rule_id() function. Evaluated by multiple cross questions on the desk and running all the test.py files  
 
 3.
 
@@ -45,7 +45,7 @@ For each question, write two or three sentences in your own words, with one real
 
 5. The model doesnt touch the .env files since it contains the sensitive API Keys. 
 
-6.
+6. Cosine similarity and filters matching rules ids only using conditions
 
 7. Module 1 questions and costing
 What is FinnacleDesk -> 1.5s taken and 86 tokens used 
