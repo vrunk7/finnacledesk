@@ -35,18 +35,18 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. We have a main.py acting as a server which sends the request via API and to gemini model and catches the response and formats for the frontend. Added a MCP Server which calls the appropriate tools when a MCP Client sends a request and formulates the answers and replies back via the gemini api. 
+1. We have a main.py acting as a server which sends the request via API and to gemini model and catches the response and formats for the frontend. Added a MCP Server which calls the appropriate tools when a MCP Client sends a request and formulates the answers and replies back via the gemini api. We have created an Agent next which pulls the input decides which tools needs to be called and appropriate tool returns the output that needs to be displayed. It contains current state, model_step, tool_step and decisions for routing after each iteration. This agent works out in a loop with 4 maximum tries so its doesnt end up being confused or stay in an infinite loop.
 
 2. Here nothing is hardcoded and RAG concept is used where questions are converted into vectors, these vectors are matched with the indexes already created for rules and using cosine similarity their closeness is matched and output is generated. Only valid rules are showed up and non existent rules are discarded using a rule_id() function. Evaluated by multiple cross questions on the desk and running all the test.py files  
 
-3. The ID should not extracted from the prompt so we initially build a pydantic function which accepts no input and inside it we have helper functions "getAttr" which extracts the ID from the meta data of the request and stores it in asker_id. This asker_id is used for querying the database and sending the appropriate answer from the db.
+3. The ID should not extracted from the prompt so we initially build a pydantic function which accepts no input and inside it we have helper functions "getAttr" which extracts the ID from the meta data of the request and stores it in asker_id. This asker_id is used for querying the database and sending the appropriate answer from the db. We have enforced another logic inside guard.py which parses then input for employee IDS and if even any one of the IDs mentioned doesnt match with the asked_id the request is rejected on spot and no call is passed to the model. Secondly for the agent to not get into infinite loops or get confused we have enforced a max of 4 call limit and if it reaches that any output that is generated is direclty given to the user as final output
 
 4. Initally we have 3 retries with a exponential time growth and if the attempt still fails, we send a separate message to handler.py whereas handler.py converts it into a more user friendly message 
 
 5. The model doesnt touch the .env files since it contains the sensitive API Keys.
 The metadata of the request is used rather then sending or extracting the user ID from the prompt message. 
 
-6. Cosine similarity and the output filters and includes matching rule ids only using conditions
+6. Cosine similarity and the output filters and includes matching rule ids only using conditions. For the Agent we have a directed graph and state maintainance. We also have regex patterns to validate messages before passing them onto AI.
 
 7. Module 1 questions and costing
 What is FinnacleDesk -> 1.5s taken and 86 tokens used 
