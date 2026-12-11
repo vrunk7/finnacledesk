@@ -103,3 +103,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 6: evals in CI\"."
 **Done:** Added two cases to evals/scenarios.yaml; all tests pass (62 passed), all 14 evals pass in replay mode with 0% hallucination rate.
 **Decision:** Code complete; proceeding to Finish stage for key check and commit.
+
+## Finish, 2026-12-11T14:52:53Z
+**Student said:** (commit requested)
+**Done:** Key check found no API keys in staged files; committed with message "Module 6: evals in CI"; 7 files changed, 306 insertions(+).
+**Decision:** Module 6 complete.
