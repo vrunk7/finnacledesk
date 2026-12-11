@@ -120,3 +120,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Student has completed done checks and approved the code.
 **Decision:** Moving to Finish stage. Updating documents, checking for keys, and committing.
 
+## Finish, 2026-12-11T11:41:33Z
+**Student said:** (continuing)
+**Done:** Updated guide-state.md and audit.md. Staged all files with `git add -A`. Ran key check `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` - no keys found (exit code 1, no matches). Verified `data/approval.key` is in .gitignore (confirmed with `git check-ignore`). Staged files: guide-docs/audit.md, guide-docs/build/plans/code-generation-plan.md, guide-docs/discover/plans/execution-plan.md, guide-docs/discover/requirements/requirement-verification-questions.md, guide-docs/discover/requirements/requirements.md, guide-docs/guide-state.md, interview-checklist.md, links.py. Committed with message "Module 5: the manager decides" (commit f978674, 8 files changed, 366 insertions). Working tree clean.
+**Decision:** Module 5 complete.
+
