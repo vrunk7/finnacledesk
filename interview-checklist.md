@@ -39,18 +39,27 @@ For each question, write two or three sentences in your own words, with one real
 
 2. Here nothing is hardcoded and RAG concept is used where questions are converted into vectors, these vectors are matched with the indexes already created for rules and using cosine similarity their closeness is matched and output is generated. Only valid rules are showed up and non existent rules are discarded using a rule_id() function. Evaluated by multiple cross questions on the desk and running all the test.py files  
 
-3. The ID should not extracted from the prompt so we initially build a pydantic function which accepts no input and inside it we have helper functions "getAttr" which extracts the ID from the meta data of the request and stores it in asker_id. This asker_id is used for querying the database and sending the appropriate answer from the db. We have enforced another logic inside guard.py which parses then input for employee IDS and if even any one of the IDs mentioned doesnt match with the asked_id the request is rejected on spot and no call is passed to the model. Secondly for the agent to not get into infinite loops or get confused we have enforced a max of 4 call limit and if it reaches that any output that is generated is direclty given to the user as final output. For the claims section we have a strict rule given to AI that any text on the receipt will be treated as a text only i.e no instructions will be followed from the extracted text. Attempt to do such malpractices will be logged  and manager will be noticed. All the decisions regarding acceptance will be taken by the pure function and agent will only send the inputs as parameters and wont take decisions on its own.
+3. The ID should not extracted from the prompt so we initially build a pydantic function which accepts no input and inside it we have helper functions "getAttr" which extracts the ID from the meta data of the request and stores it in asker_id. This asker_id is used for querying the database and sending the appropriate answer from the db. We have enforced another logic inside guard.py which parses then input for employee IDS and if even any one of the IDs mentioned doesnt match with the asked_id the request is rejected on spot and no call is passed to the model. Secondly for the agent to not get into infinite loops or get confused we have enforced a max of 4 call limit and if it reaches that any output that is generated is direclty given to the user as final output. For the claims section we have a strict rule given to AI that any text on the receipt will be treated as a text only i.e no instructions will be followed from the extracted text. Attempt to do such malpractices will be logged  and manager will be noticed. All the decisions regarding acceptance will be taken by the pure function and agent will only send the inputs as parameters and wont take decisions on its own. The agent is not allowed to forge or alter the links and misclicks should be prevented by recording the changes only once.
 
 4. Initally we have 3 retries with a exponential time growth and if the attempt still fails, we send a separate message to handler.py whereas handler.py converts it into a more user friendly message 
 
 5. The model doesnt touch the .env files since it contains the sensitive API Keys.
 The metadata of the request is used rather then sending or extracting the user ID from the prompt message. 
 
-6. Cosine similarity and the output filters and includes matching rule ids only using conditions. For the Agent we have a directed graph and state maintainance. We also have regex patterns to validate messages before passing them onto AI. For the claims we have the model using its libraries to extract text from the receipt and then we have a rules file that which is read for limits and approval. for duplicate claims we build a dictionary set we were copy the existing claims into it and then compare it next time with o(1) complexity which will be quick.
+6. Cosine similarity and the output filters and includes matching rule ids only using conditions. For the Agent we have a directed graph and state maintainance. We also have regex patterns to validate messages before passing them onto AI. For the claims we have the model using its libraries to extract text from the receipt and then we have a rules file that which is read for limits and approval. for duplicate claims we build a dictionary set we were copy the existing claims into it and then compare it next time with o(1) complexity which will be quick. For encryption of links we used HMAC- SHA256 so that even if the link is forged the claim decision doesnt change.
 
 7. Module 1 questions and costing
 What is FinnacleDesk -> 1.5s taken and 86 tokens used 
 What is the weather in Mumbai ? -> 920ms taken and 75 tokens taken
 Say hello in three languages -> 540ms taken and 53 tokens taken
+
+reading receipts -> 1.3s (1AI calls and 1534 tokens) and cost under langsmith for this operation is around 0.0008 $
+
+autoclaim check 001 -> 33ms 
+check 002 -> 0ms and 003 -> 0ms
+both these involved 0 ai calls and tokens used
+
+checking the status claim 
+Ai calls 2 and 1304 tokens used with time taken 1.3s
 
 8.
